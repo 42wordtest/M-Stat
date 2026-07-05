@@ -9,7 +9,7 @@ This is a portfolio website which showcases some of the projects I have worked o
 ### 1. Clone repo
 
 ```
-git clone https://github.com/merongb/portfolio-v1
+git clone https://github.com/42wordtest/portfolio-v1
 ```
 
 ### 2. Install required dependencies

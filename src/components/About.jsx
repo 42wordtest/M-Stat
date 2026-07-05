@@ -1,103 +1,125 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import EmailIcon from '@mui/icons-material/Email';
+import NorthEastIcon from '@mui/icons-material/NorthEast';
+
+const skills = {
+  Languages: ['Go', 'Java', 'TypeScript', 'JavaScript', 'Python', 'SQL'],
+  Frontend: ['React', 'React Native', 'Expo', 'Accessible UI', 'Responsive systems'],
+  Platform: ['Docker', 'Kubernetes', 'GitHub', 'PostgreSQL', 'MongoDB', 'Automation'],
+};
+
+const timeline = [
+  {
+    label: 'Modernise',
+    title: 'Financial systems with fewer manual paths',
+    text: 'Working across large-scale internal systems, finding the repetitive work and replacing it with clearer platforms.',
+  },
+  {
+    label: 'Ship',
+    title: 'Full-stack product slices',
+    text: 'Designing and building interfaces, APIs, and data layers that can be tested as complete user journeys.',
+  },
+  {
+    label: 'Refine',
+    title: 'Engineering productivity as a product',
+    text: 'Treating developer experience, automation, and operational clarity as first-class outcomes.',
+  },
+];
 
 export default function About() {
-  const [activeTab, setActiveTab] = useState('Tech Stack');
-
-  function SkillItem({ name, subtitle, imageUrl }) {
-    const [isHovered, setIsHovered] = useState(false);
-  
-    return (
-<div 
-  className="skill relative inline-flex items-center p-6 m-4 border border-yellow-400 rounded cursor-pointer transition-all duration-700 hover:bg-yellow-600 fadein-up"
-  onMouseEnter={() => setIsHovered(true)} 
-  onMouseLeave={() => setIsHovered(false)}
->
-  <img src={imageUrl} alt={name} className={`w-8 h-8 mr-2 transition-transform duration-300 ease-in-out ${isHovered ? 'scale-125' : ''
-  }`} />
-  <div className={`flex flex-col items-center text-white ` }>
-    <span 
-      className={`transition-all duration-300  transform ${isHovered ? 'translate-y-[-10px]' : 'translate-y-[10px]'}`}
-    >
-      {name}
-    </span>
-    <span 
-      className={`text-sm transition-all duration-300 transform ${isHovered ? 'translate-y-[-10px] opacity-100' : 'opacity-0'} `}
-      style={{visibility: isHovered ? 'visible' : 'hidden'}}
-    >
-      {subtitle}
-    </span>
-  </div>
-</div>
-
-
-
-    );
-  }
-  
-  const skills = {
-    'Tech Stack': [
-      { name: 'Golang', subtitle: 'Concurrent systems & services', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg' },
-      { name: 'Java', subtitle: 'Enterprise applications', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg' },
-      { name: 'ReactJS', subtitle: 'Frontend library', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-      { name: 'SQL', subtitle: 'Relational databases', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
-      { name: 'Python', subtitle: 'Scripting & automation', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
-      { name: 'Typescript', subtitle: 'Typed JavaScript', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
-      { name: 'Javascript', subtitle: 'Language for web applications', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
-
-    ],
-    'Tools': [
-        { name: 'Docker', subtitle: 'Containerization', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
-        { name: 'Kubernetes', subtitle: 'Container orchestration', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg' },
-        { name: 'Git', subtitle: 'Version control', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
-        { name: 'GitHub', subtitle: 'Code hosting', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg' },
-        { name: 'PostgreSQL', subtitle: 'Relational DB', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
-        { name: 'MongoDB', subtitle: 'NoSQL DB', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
-
-        
-    ],
-  };
-
-  const handleTabClick = (tab) => {
-    setActiveTab(tab);
-  }
+  const [activeSkill, setActiveSkill] = useState('Languages');
 
   return (
-    <div id="about">
-        <section>
-            <h3 className='aboutheader text-4xl text-white mb-2 text-center fadein-bot'>About Me</h3>
-            <p className="text-base md:text-lg lg:text-xl leading-relaxed mx-auto my-9 px-4 max-w-prose italic text-yellow-200">Software Engineer experienced in modernising large-scale financial systems. I build and deliver internal platforms that improve engineering productivity and operational efficiency. Experienced across backend, frontend, and platform tooling with a strong focus on automation, performance optimisation, and measurable impact. Passionate about building scalable systems, reducing manual processes, and delivering practical solutions that create real business value.</p>
-        </section>
-    <section class="skillss flex justify-center items-center h-screen ">
-    <div className="w-11/12 xl:w-9/12 text-center p-8 items-center">
-      <h2 className='aboutheader text-4xl text-white mb-2 text-center fadein-bot'>Skills</h2>
-  
-      <div className='tabs text-2xl'>
-      <button 
-        className={`tab-button focus:outline-none py-2 px-4 mr-2 transition-colors duration-300 ${activeTab === 'Tech Stack' ? 'border-b-2 border-yellow-400 text-white' : 'text-gray-400'} hover:text-yellow-400 fadein-left`}
-        onClick={() => handleTabClick('Tech Stack')}
-      >
-        Tech Stack
-      </button>
-      <button 
-        className={`tab-button focus:outline-none py-5 px-4 transition-colors duration-300 ${activeTab === 'Tools' ? 'border-b-2 border-yellow-400 text-white' : 'text-gray-400'} hover:text-yellow-400 fadein-right`}
-        onClick={() => handleTabClick('Tools')}
-      >
-        Tools
-      </button>
-    </div>
-      <div className="skills">
-        {skills[activeTab].map((skill) => (
-          <SkillItem 
-            key={skill.name} 
-            name={skill.name} 
-            subtitle={skill.subtitle} 
-            imageUrl={skill.imageUrl} 
-          />
-        ))}
-      </div>
-    </div>
-    </section>
+    <>
+      <section className="story-section section-band" id="story">
+        <div className="story-grid">
+          <div className="section-heading reveal">
+            <p className="eyebrow">Story</p>
+            <h2>Practical builder, curious systems thinker, allergic to needless friction.</h2>
+          </div>
 
-    </div>
+          <div className="story-copy reveal">
+            <p>
+              I am a software engineer who likes the point where sturdy backend systems,
+              thoughtful interfaces, and operational improvement meet. My work is grounded
+              in modernising financial platforms, improving engineering productivity, and
+              building tools that remove drag from real teams.
+            </p>
+            <p>
+              The through-line is simple: make the useful thing clearer, faster, and easier
+              to trust.
+            </p>
+          </div>
+        </div>
+
+        <div className="timeline">
+          {timeline.map((item, index) => (
+            <article className="timeline-item reveal" key={item.label}>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <small>{item.label}</small>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="skills-section section-band" id="skills">
+        <div className="section-heading reveal">
+          <p className="eyebrow">Expertise</p>
+          <h2>A connected toolset for building, operating, and improving software.</h2>
+        </div>
+
+        <div className="skill-board reveal">
+          <div className="skill-tabs" role="tablist" aria-label="Skill categories">
+            {Object.keys(skills).map((group) => (
+              <button
+                key={group}
+                type="button"
+                role="tab"
+                aria-selected={activeSkill === group}
+                className={activeSkill === group ? 'active' : ''}
+                onClick={() => setActiveSkill(group)}
+              >
+                {group}
+              </button>
+            ))}
+          </div>
+
+          <div className="skill-orbit">
+            {skills[activeSkill].map((skill, index) => (
+              <span key={skill} style={{ '--i': index }}>
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="contact-section section-band" id="contact">
+        <div className="contact-panel reveal">
+          <p className="eyebrow">Contact</p>
+          <h2>Have a useful problem, awkward workflow, or product idea?</h2>
+          <p>
+            I am always interested in teams, tools, and systems where careful engineering
+            can make daily work feel lighter.
+          </p>
+          <div className="contact-actions">
+            <a className="primary-link" href="mailto:Meron.g@outlook.com">
+              <EmailIcon fontSize="small" />
+              Meron.g@outlook.com
+            </a>
+            <a
+              className="secondary-link"
+              href="https://www.linkedin.com/in/meron-gebrehiwet-314a22194/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn <NorthEastIcon fontSize="small" />
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

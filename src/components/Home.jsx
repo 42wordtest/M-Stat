@@ -1,87 +1,78 @@
-import React, { useState, useEffect } from 'react';
-import TypewriterText from './TypewriterText';
+import ArticleIcon from '@mui/icons-material/Article';
+import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import ArticleIcon from "@mui/icons-material/Article";
-import GitHubIcon from "@mui/icons-material/GitHub";
+import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import Hero3D from './Hero3D';
+import TypewriterText from './TypewriterText';
 
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-import { FormatItalic } from '@mui/icons-material';
+const quickLinks = [
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/meron-gebrehiwet-314a22194/',
+    icon: LinkedInIcon,
+  },
+  { label: 'GitHub', href: 'https://github.com/42wordtest', icon: GitHubIcon },
+  { label: 'CV', href: '/cv.pdf', icon: ArticleIcon },
+];
 
-const Footer = () => {
-    return (
-      <Box sx={{  p: 6 }} component="footer">
-        <Typography sx={{color:'#F1C40F',fontSize:"20px", fontWeight:"100" }} variant="h6" align="center" gutterBottom>
-          Meron.g@outlook.com
-        </Typography>
-      </Box>
-    );
-  };
+const proofPoints = [
+  ['Platform', 'automation-minded engineering'],
+  ['Product', 'user journeys with practical polish'],
+  ['Systems', 'reliable services and data flows'],
+];
 
 export default function Home() {
-    const headings = ['Full-stack Developer', 'Tech Enthusiast', 'Software Engineer'];
+  return (
+    <section className="hero-shell section-band" id="home">
+      <div className="hero-copy reveal">
+        <p className="eyebrow">Meron Gebrehiwet</p>
+        <h1>
+          I build useful software with calm systems thinking and a little visual voltage.
+        </h1>
+        <p className="hero-kicker">
+          <TypewriterText
+            texts={[
+              'Full-stack developer',
+              'Platform problem solver',
+              'Automation enthusiast',
+            ]}
+          />
+        </p>
+        <p className="hero-body">
+          Software engineer focused on modernising financial systems, reducing manual work,
+          and turning operational friction into tools teams actually want to use.
+        </p>
 
-    function Links({ name, IconComponent, href }) {
-        return (
-            <a 
-              href={href} 
-              target="_blank" 
-              className=" relative inline-flex items-center p-6 m-4 border border-yellow-400 rounded cursor-pointer transition-all duration-300 hover:bg-yellow-600 fadein-up custom-hover-effect"
-            >
-              <IconComponent className=" w-8 h-8 mr-2 icon" />
-              <div className="flex flex-col items-center text-white text">
-                <span>{name}</span>
-              </div>
+        <div className="hero-actions" aria-label="Primary actions">
+          <a className="primary-link" href="#work">
+            Explore work <ArrowOutwardIcon fontSize="small" />
+          </a>
+          <a className="secondary-link" href="mailto:Meron.g@outlook.com">
+            Start a conversation
+          </a>
+        </div>
+
+        <div className="social-row" aria-label="Profile links">
+          {quickLinks.map(({ label, href, icon: Icon }) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+              <Icon fontSize="small" />
+              <span>{label}</span>
             </a>
-          );
-          
-      }
-      
+          ))}
+        </div>
+      </div>
 
-      const links = {
-        'Links': [
-          { name: 'LinkedIn', IconComponent: LinkedInIcon, href: "https://www.linkedin.com/in/meron-gebrehiwet-314a22194/"},
-          { name: 'CV', IconComponent: ArticleIcon, href: "/cv.pdf" },
-          { name: 'Github',  IconComponent: GitHubIcon, href:"https://github.com/merongb" },
-          
-          
-        ]}
-
-
-
-        return (
-            <>
-             <section id="home">
-            <div className="container flex flex-col">
-                <main className="main-content">
-                    <div className="text-content">
-                        <p className="intro-text  ">Hello I'm</p>
-                        <h1 className="main-heading fadein-left">Meron Gebrehiwet</h1>
-                        <h2 className="sub-heading typewriter fadein-right">
-                            <TypewriterText texts={headings} />
-                        </h2>
-                        <p className="welcome-message fadein-up">Welcome to my personal website <span className="wave">👋🏾</span></p>
-                    </div>
-                </main>
-                <div className="mylinks">
-{links.Links.map((link) => (
-  <Links 
-    key={link.name} 
-    name={link.name} 
-    IconComponent={link.IconComponent} 
-    href={link.href}
-  />
-
-))}
-</div>
-
+      <div className="hero-stage reveal" aria-label="Interactive 3D systems sculpture">
         <Hero3D />
-
-        <Footer/>
-            </div>
-            </section>
-            
-            </>
-        );
+        <div className="signal-strip" aria-hidden="true">
+          {proofPoints.map(([label, text]) => (
+            <span key={label}>
+              <strong>{label}</strong>
+              {text}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

@@ -1,91 +1,136 @@
-import React, { Suspense, useRef, useMemo } from 'react';
+import { Suspense, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text } from '@react-three/drei';
+import { Float, Line, OrbitControls, Text } from '@react-three/drei';
+import * as THREE from 'three';
 
-function MatrixField({ count = 60, area = 10 }) {
-  const phrases = useMemo(() => [
-    'git clone', 'rm -rf', 'npm install', 'yarn add', 'git commit -m "init"',
-    'sudo apt-get update', 'docker run', 'kubectl apply -f', 'curl -sS', 'ssh user@host',
-    'npm run dev', 'git pull', 'git push', 'chmod +x', 'node server.js',
-    'pip install', 'brew install', 'serve -s build'
-  ], []);
-
-  const particles = useMemo(() => {
-    const arr = [];
-    for (let i = 0; i < count; i++) {
-      const phrase = phrases[Math.floor(Math.random() * phrases.length)];
-      arr.push({
-        pos: [ (Math.random() - 0.5) * area, (Math.random() - 0.5) * (area * 0.4), (Math.random() - 0.5) * area ],
-        vel: [ (Math.random() - 0.5) * 0.8, -0.2 - Math.random() * 0.8, (Math.random() - 0.5) * 0.8 ],
-        rot: Math.random() * 2 - 1,
-        phrase,
-        size: 0.08 + Math.random() * 0.18,
-      });
-    }
-    return arr;
-  }, [count, area, phrases]);
-
-  const refs = useRef([]);
+function Core() {
+  const group = useRef();
 
   useFrame((state, delta) => {
-    const t = state.clock.elapsedTime;
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      p.pos[0] += p.vel[0] * delta * 1.2;
-      p.pos[1] += p.vel[1] * delta * 1.2;
-      p.pos[2] += p.vel[2] * delta * 1.2;
-
-      // wrap vertically
-      if (p.pos[1] < -(area * 0.5)) {
-        p.pos[1] = area * 0.5;
-        p.pos[0] = (Math.random() - 0.5) * area;
-        p.pos[2] = (Math.random() - 0.5) * area;
-        p.phrase = phrases[Math.floor(Math.random() * phrases.length)];
-      }
-
-      const ref = refs.current[i];
-      if (ref) {
-        ref.position.set(p.pos[0], p.pos[1], p.pos[2]);
-        ref.rotation.y += p.rot * delta * 0.5;
-        // deterministic subtle scale pulsing instead of random per-frame work
-        const scale = 0.95 + 0.05 * Math.sin(t * 2 + i);
-        ref.scale.setScalar(scale);
-      }
-    }
+    if (!group.current) return;
+    group.current.rotation.y += delta * 0.18;
+    group.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.35) * 0.08;
   });
 
+  const nodes = useMemo(
+    () => [
+      [-1.9, 0.9, 0.4],
+      [-1.1, -1.2, -0.5],
+      [0.6, 1.35, -0.65],
+      [1.7, -0.35, 0.45],
+      [0, 0, 0],
+    ],
+    []
+  );
+
   return (
-    <group>
-      {particles.map((p, i) => (
-        <Text
-          key={i}
-          ref={(el) => (refs.current[i] = el)}
-          position={p.pos}
-          fontSize={p.size}
-        color="#F1C40F"
-          anchorX="center"
-          anchorY="middle"
-        >
-          {p.phrase}
-        </Text>
+    <group ref={group}>
+      {nodes.slice(0, -1).map((point, index) => (
+        <Line
+          key={`line-${index}`}
+          points={[nodes[4], point]}
+          color={index % 2 ? '#66e3ff' : '#f7c948'}
+          lineWidth={1.3}
+          transparent
+          opacity={0.75}
+        />
+      ))}
+
+      {nodes.map((position, index) => (
+        <Float key={position.join('-')} speed={1.4 + index * 0.15} floatIntensity={0.45}>
+          <mesh position={position}>
+            <icosahedronGeometry args={[index === 4 ? 0.62 : 0.25, 1]} />
+            <meshStandardMaterial
+              color={index === 4 ? '#f7c948' : index % 2 ? '#66e3ff' : '#ff7a59'}
+              roughness={0.32}
+              metalness={0.45}
+            />
+          </mesh>
+        </Float>
       ))}
     </group>
   );
 }
 
-export default function Hero3D() {
-  const prefersReduced = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function CodeDust({ count = 90 }) {
+  const mesh = useRef();
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const particles = useMemo(
+    () =>
+      Array.from({ length: count }, (_, index) => ({
+        radius: 2.3 + Math.random() * 2.7,
+        angle: (index / count) * Math.PI * 2,
+        speed: 0.07 + Math.random() * 0.08,
+        y: -1.8 + Math.random() * 3.6,
+        scale: 0.025 + Math.random() * 0.045,
+      })),
+    [count]
+  );
+
+  useFrame((state) => {
+    if (!mesh.current) return;
+    particles.forEach((particle, index) => {
+      const angle = particle.angle + state.clock.elapsedTime * particle.speed;
+      dummy.position.set(
+        Math.cos(angle) * particle.radius,
+        particle.y + Math.sin(state.clock.elapsedTime * 0.7 + index) * 0.08,
+        Math.sin(angle) * particle.radius
+      );
+      dummy.scale.setScalar(particle.scale);
+      dummy.updateMatrix();
+      mesh.current.setMatrixAt(index, dummy.matrix);
+    });
+    mesh.current.instanceMatrix.needsUpdate = true;
+  });
 
   return (
-    <div style={{ width: '100%', height: '420px', background: '#111' }} className="hero-3d">
-      <Canvas camera={{ position: [0, 0, 9], fov: 60 }} dpr={1}>
-        <color attach="background" args={["#111111"]} />
-        <ambientLight intensity={0.6} />
-        <directionalLight position={[5, 5, 5]} intensity={0.8} />
+    <instancedMesh ref={mesh} args={[null, null, count]}>
+      <sphereGeometry args={[1, 8, 8]} />
+      <meshBasicMaterial color="#f8f5e8" transparent opacity={0.5} />
+    </instancedMesh>
+  );
+}
+
+function ReducedMotionFallback() {
+  return (
+    <Text fontSize={0.5} color="#f7c948" anchorX="center" anchorY="middle">
+      build - automate - refine
+    </Text>
+  );
+}
+
+export default function Hero3D() {
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  return (
+    <div className="hero-canvas">
+      <Canvas camera={{ position: [0, 0, 6], fov: 48 }} dpr={[1, 1.6]}>
+        <color attach="background" args={['#081014']} />
+        <ambientLight intensity={0.72} />
+        <pointLight position={[4, 4, 5]} intensity={18} color="#f7c948" />
+        <pointLight position={[-4, -2, 3]} intensity={9} color="#66e3ff" />
         <Suspense fallback={null}>
-          {!prefersReduced ? <MatrixField count={60} area={12} /> : <Text fontSize={0.9} color="#F1C40F" anchorX="center" anchorY="middle">Meron Gebrehiwet</Text>}
+          {prefersReduced ? (
+            <ReducedMotionFallback />
+          ) : (
+            <>
+              <Core />
+              <CodeDust />
+            </>
+          )}
         </Suspense>
-        {!prefersReduced && <OrbitControls enablePan={false} enableZoom={false} enableRotate={true} autoRotate={false} />}
+        {!prefersReduced && (
+          <OrbitControls
+            enablePan={false}
+            enableZoom={false}
+            enableDamping
+            dampingFactor={0.08}
+            rotateSpeed={0.45}
+          />
+        )}
       </Canvas>
     </div>
   );
