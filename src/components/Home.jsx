@@ -2,7 +2,7 @@ import ArticleIcon from '@mui/icons-material/Article';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
-import Hero3D from './Hero3D';
+import Sculpture from './Sculpture';
 
 const quickLinks = [
   {
@@ -44,8 +44,8 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="hero-stage" aria-label="Interactive 3D systems sculpture">
-        <Hero3D />
+      <div className="hero-stage">
+        <Sculpture />
       </div>
     </section>
   );

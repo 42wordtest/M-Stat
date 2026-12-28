@@ -98,7 +98,7 @@ a svg.MuiSvgIcon-root {
 }
 .nav-links .active::before,
 .nav-links .active::after {
-  content: "";
+  content: '';
   position: absolute;
   bottom: 2px;
   background: var(--gold);
@@ -207,7 +207,8 @@ p,
   gap: 40px;
   margin-top: 40px;
 }
-article p, .timeline-item p {
+article p,
+.timeline-item p {
   margin-top: 12px;
 }
 .story-grid,
@@ -302,5 +303,18 @@ article p, .timeline-item p {
   .skill-tabs {
     gap: 12px;
     font-size: 0.9375rem;
+  }
+}
+.hero-canvas canvas {
+  cursor: grab;
+  touch-action: pan-y !important;
+}
+.hero-canvas canvas:active {
+  cursor: grabbing;
+}
+@media (prefers-reduced-motion: reduce) {
+  a,
+  button {
+    transition: none;
   }
 }
