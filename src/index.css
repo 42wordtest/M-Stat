@@ -305,6 +305,16 @@ article p,
     font-size: 0.9375rem;
   }
 }
+@media (max-width: 440px) {
+  .contact-actions a {
+    width: 100%;
+  }
+}
+@media (max-width: 360px) {
+  .hero-actions a {
+    width: 100%;
+  }
+}
 .hero-canvas canvas {
   cursor: grab;
   touch-action: pan-y !important;
