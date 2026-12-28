@@ -189,13 +189,11 @@ p,
   line-height: 1.65;
 }
 .eyebrow,
-.hero-kicker,
 .timeline-item span {
   color: var(--gold);
   margin-bottom: 12px;
 }
 .hero-body,
-.story-copy p + p,
 .contact-panel h2 + p {
   margin-top: 16px;
   font-size: 1.125rem;
@@ -209,7 +207,7 @@ p,
   gap: 40px;
   margin-top: 40px;
 }
-article p {
+article p, .timeline-item p {
   margin-top: 12px;
 }
 .story-grid,

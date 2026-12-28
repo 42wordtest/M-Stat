@@ -16,7 +16,7 @@ const quickLinks = [
 export default function Home() {
   return (
     <section className="hero-shell section-band" id="home">
-      <div className="hero-copy reveal">
+      <div className="hero-copy">
         <p className="eyebrow">Full-stack software engineer</p>
         <h1>Meron Gebrehiwet</h1>
         <p className="hero-body">
@@ -44,7 +44,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="hero-stage reveal" aria-label="Interactive 3D systems sculpture">
+      <div className="hero-stage" aria-label="Interactive 3D systems sculpture">
         <Hero3D />
       </div>
     </section>
