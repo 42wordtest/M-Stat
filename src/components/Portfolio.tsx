@@ -1,51 +1,29 @@
-import CodeIcon from '@mui/icons-material/Code';
-import StorageIcon from '@mui/icons-material/Storage';
-import PhoneIphoneIcon from '@mui/icons-material/PhoneIphone';
-
-const projects: never[] = [];
-
 const capabilities = [
-  {
-    icon: PhoneIphoneIcon,
-    label: 'Product surfaces',
-    text: 'Mobile-first flows, interaction states, and polished user journeys.',
-  },
-  {
-    icon: StorageIcon,
-    label: 'Service design',
-    text: 'REST APIs, data modelling, persistence, and integration thinking.',
-  },
-  {
-    icon: CodeIcon,
-    label: 'Delivery habits',
-    text: 'Readable code, automation instincts, and maintainable systems.',
-  },
+  [
+    'Interfaces',
+    'I design mobile and web interfaces around the steps people take, including what happens when something goes wrong.',
+  ],
+  ['Services', 'I connect REST APIs to databases and model how records move between services.'],
+  ['Delivery', 'I automate repeatable tasks and write code that other engineers can maintain.'],
 ];
 
 export default function Portfolio(): JSX.Element {
   return (
     <section className="work-section section-band" id="work">
-      <div className="section-heading reveal">
-        <p className="eyebrow">Selected Work</p>
-        <h2>Projects that behave like product stories, not thumbnails.</h2>
+      <div className="section-heading">
+        <p className="eyebrow">Work</p>
+        <h2>Engineering focus</h2>
       </div>
-
-      <div className="project-grid">
-        {projects.length === 0 && (
-          <div className="project-empty reveal">
-            <span>Projects coming soon</span>
-            <p>
-              This space is intentionally clear for now. New builds and case studies will
-              land here when they are ready to show properly.
-            </p>
-          </div>
-        )}
-      </div>
-
-      <div className="capability-row reveal">
-        {capabilities.map(({ icon: Icon, label, text }) => (
+      <p className="project-empty">
+        Case studies are not yet published. For current experience, see{' '}
+        <a className="underline" href="/cv.pdf">
+          my CV
+        </a>
+        .
+      </p>
+      <div className="capability-row">
+        {capabilities.map(([label, text]) => (
           <article key={label}>
-            <Icon fontSize="small" />
             <h3>{label}</h3>
             <p>{text}</p>
           </article>

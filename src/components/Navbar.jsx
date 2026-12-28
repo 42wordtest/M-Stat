@@ -12,33 +12,36 @@ export default function Navbar() {
   const [active, setActive] = useState('home');
 
   useEffect(() => {
-    const sections = navItems
-      .map((item) => document.querySelector(item.href))
-      .filter(Boolean);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: '-35% 0px -55% 0px' }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const sections = [...document.querySelectorAll('main section[id]')];
+    function updateSection() {
+      const current = sections
+        .filter((section) => section.getBoundingClientRect().top <= 100)
+        .pop();
+      const atEnd =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const id = current?.id === 'skills' ? 'story' : current?.id;
+      setActive(atEnd ? 'contact' : id || 'home');
+    }
+    updateSection();
+    window.addEventListener('scroll', updateSection);
+    window.addEventListener('resize', updateSection);
+    return () => {
+      window.removeEventListener('scroll', updateSection);
+      window.removeEventListener('resize', updateSection);
+    };
   }, []);
 
   return (
     <nav className="site-nav" aria-label="Primary navigation">
       <a className="brand-mark" href="#home" aria-label="Meron Gebrehiwet home">
         <span>MG</span>
-        <small>systems with a pulse</small>
+        <small>Meron Gebrehiwet</small>
       </a>
 
       <div className="nav-links">
         {navItems.map((item) => (
           <a
+            aria-current={active === item.href.slice(1) ? 'location' : undefined}
             key={item.href}
             className={active === item.href.slice(1) ? 'active' : ''}
             href={item.href}
